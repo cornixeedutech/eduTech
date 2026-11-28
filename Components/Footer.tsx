@@ -556,7 +556,7 @@ export default function Footer() {
 
       {/* 🔥 BOTTOM */}
       <div className="mt-10 text-center text-xs sm:text-sm bg-(--color-black-4) py-3 px-4 rounded-xl">
-        © 2026 CORNIXE LLP. All rights reserved
+        © 2026 CORNIXE PVT LTD. All rights reserved
       </div>
 
     </footer>
