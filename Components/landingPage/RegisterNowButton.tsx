@@ -1,8 +1,10 @@
+
 "use client";
 
 import { useState } from "react";
 import { motion } from "framer-motion";
 import CountUp from "react-countup";
+import Image from "next/image";
 
 import {
   PiArrowRightBold,
@@ -11,7 +13,7 @@ import {
   PiUsersThreeBold,
 } from "react-icons/pi";
 
-import zoho from "@/public/Companies/zoho.png";
+import zohoBooks from "@/public/zoho/zoho-Book.jpeg";
 import InpatPortal from "./InpatPortal";
 
 const stats = [
@@ -92,7 +94,7 @@ bg-white/50
                   shadow-lg
                 "
               >
-                🚀 Zoho Registration Open
+                🚀 Zoho Books Registration Open
               </div>
 
               {/* HEADING */}
@@ -117,7 +119,7 @@ bg-white/50
                 >
                   Training Centre
                 </span>{" "}
-                by Zoho 
+                by Zoho
               </h2>
 
               {/* TAGLINE */}
@@ -132,7 +134,7 @@ bg-white/50
                 to accelerate your professional growth.
               </p>
 
-              {/* ZOHO LOGO */}
+              {/* ZOHO BOOKS LOGO */}
               <motion.div
                 initial={{
                   opacity: 0,
@@ -150,9 +152,11 @@ bg-white/50
                 }}
                 className="mt-10 flex justify-center"
               >
-                <img
-                  src={zoho.src}
-                  alt="Zoho"
+                <Image
+                  src={zohoBooks}
+                  alt="Zoho Books"
+                  width={400}
+                  height={400}
                   className="
                     object-contain
                     h-24 md:h-32
@@ -162,7 +166,6 @@ bg-white/50
                 />
               </motion.div>
 
-              
               {/* CTA BUTTON */}
               <motion.button
                 whileHover={{
