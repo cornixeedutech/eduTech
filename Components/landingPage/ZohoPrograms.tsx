@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import toast from "react-hot-toast";
 
-import zoho from "@/public/Companies/zoho.png";
+import zohoBooks from "@/public/zoho/zoho-Book.jpeg";
 
 import {
   PiCertificateBold,
@@ -17,7 +17,7 @@ export default function ZohoCertifiedPrograms() {
   const [courses, setCourses] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
 
-  // 🔥 FETCH COURSES
+  // FETCH COURSES
   const fetchCourses = async () => {
     try {
       setLoading(true);
@@ -26,15 +26,13 @@ export default function ZohoCertifiedPrograms() {
 
       if (!res.ok) {
         const text = await res.text();
-
         console.error("API ERROR:", text);
-
         throw new Error("Failed");
       }
 
       const data = await res.json();
 
-      // ✅ Allowed Zoho Sub Categories
+      // Allowed Zoho Sub Categories
       const allowedSubCategories = [
         "TECH & DATA",
         "MECH & CIVIL",
@@ -42,7 +40,7 @@ export default function ZohoCertifiedPrograms() {
         "MANAGEMENT STREAM",
       ];
 
-      // ✅ Filter Courses
+      // Filter Courses
       const filteredCourses = (data.courses || []).filter(
         (course: any) =>
           allowedSubCategories.includes(
@@ -53,7 +51,6 @@ export default function ZohoCertifiedPrograms() {
       setCourses(filteredCourses);
     } catch (err) {
       console.error(err);
-
       toast.error("Error fetching courses ❌");
     } finally {
       setLoading(false);
@@ -68,7 +65,9 @@ export default function ZohoCertifiedPrograms() {
     <section
       className="
         relative overflow-hidden
-        px-6 md:py-16 py-8
+        px-6
+        pt-4 pb-8
+        md:pt-8 md:pb-16
       "
     >
       {/* GRID */}
@@ -100,11 +99,9 @@ export default function ZohoCertifiedPrograms() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto">
-
         {/* HEADER */}
         <div className="text-center">
-
-          {/* ZOHO LOGO */}
+          {/* ZOHO BOOKS LOGO */}
           <motion.div
             initial={{
               opacity: 0,
@@ -114,6 +111,7 @@ export default function ZohoCertifiedPrograms() {
               opacity: 1,
               y: 0,
             }}
+            viewport={{ once: true }}
             transition={{
               duration: 0.7,
             }}
@@ -122,17 +120,21 @@ export default function ZohoCertifiedPrograms() {
               justify-center
               items-center
               overflow-visible
+              -mt-4
+              md:-mt-6
             "
           >
-            <img
-              src={zoho.src}
-              alt="Zoho"
+            <Image
+              src={zohoBooks}
+              alt="Zoho Books"
+              width={400}
+              height={400}
+              priority
               className="
                 object-contain
-                h-24 w-24
-                md:h-28 md:w-28
-                lg:h-32 lg:w-32
-                scale-[3.2]
+                h-44 w-44
+                md:h-60 md:w-60
+                lg:h-72 lg:w-72
               "
             />
           </motion.div>
@@ -147,11 +149,12 @@ export default function ZohoCertifiedPrograms() {
               opacity: 1,
               y: 0,
             }}
+            viewport={{ once: true }}
             transition={{
               duration: 0.7,
             }}
             className="
-              mt-14
+              mt-1
               text-3xl
               md:text-5xl
               lg:text-6xl
@@ -180,7 +183,7 @@ export default function ZohoCertifiedPrograms() {
           {/* DESCRIPTION */}
           <p
             className="
-              mt-8
+              mt-6
               max-w-4xl
               mx-auto
               text-sm
@@ -189,17 +192,16 @@ export default function ZohoCertifiedPrograms() {
               text-(--color-gray-2)
             "
           >
-            Industry focused learning programs by cornixe along with zoho and
-            zoho books
+            Industry-focused learning programs by Cornixe featuring
+            Zoho Books, practical business finance workflows, and
+            hands-on accounting projects.
           </p>
-
         </div>
 
         {/* LOADING */}
         {loading && (
           <section className="py-16 px-6 md:px-16">
             <div className="animate-pulse max-w-6xl mx-auto">
-
               <div className="h-6 w-40 bg-gray-300 rounded-full mx-auto mb-6" />
 
               <div className="grid md:grid-cols-3 gap-8">
@@ -218,7 +220,6 @@ export default function ZohoCertifiedPrograms() {
                   </div>
                 ))}
               </div>
-
             </div>
           </section>
         )}
@@ -233,228 +234,211 @@ export default function ZohoCertifiedPrograms() {
               gap-7
             "
           >
-            {courses.map(
-              (course: any, index) => (
-                <motion.div
-                  key={course._id || index}
-                  whileHover={{
-                    y: -8,
-                    scale: 1.02,
-                  }}
+            {courses.map((course: any, index) => (
+              <motion.div
+                key={course._id || index}
+                whileHover={{
+                  y: -8,
+                  scale: 1.02,
+                }}
+                className="
+                  group
+                  relative overflow-hidden
+                  rounded-[32px]
+                  border border-white/10
+                  bg-white/10
+                  backdrop-blur-2xl
+                  shadow-[0_15px_60px_rgba(0,0,0,0.08)]
+                  transition-all duration-500
+                "
+              >
+                {/* HOVER */}
+                <div
                   className="
-                    group
-                    relative overflow-hidden
-                    rounded-[32px]
-                    border border-white/10
-                    bg-white/10
-                    backdrop-blur-2xl
-                    shadow-[0_15px_60px_rgba(0,0,0,0.08)]
-                    transition-all duration-500
+                    absolute inset-0
+                    opacity-0
+                    group-hover:opacity-100
+                    transition duration-500
+                    bg-gradient-to-br
+                    from-(--color-primary)/10
+                    via-transparent
+                    to-(--color-secondary)/10
+                  "
+                />
+
+                {/* SHINE */}
+                <div
+                  className="
+                    absolute top-0 left-[-100%]
+                    w-full h-full
+                    bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.12),transparent)]
+                    group-hover:left-[100%]
+                    transition-all duration-1000
+                  "
+                />
+
+                {/* IMAGE */}
+                <div
+                  className="
+                    relative h-[250px]
+                    overflow-hidden
                   "
                 >
+                  <img
+                    src={course.image || "/placeholder.jpg"}
+                    alt={course.title}
+                    className="
+                      w-full h-full
+                      object-cover
+                      transition-transform duration-700
+                      group-hover:scale-110
+                    "
+                  />
 
-                  {/* HOVER */}
+                  {/* OVERLAY */}
                   <div
                     className="
                       absolute inset-0
-                      opacity-0
-                      group-hover:opacity-100
-                      transition duration-500
-                      bg-gradient-to-br
-                      from-(--color-primary)/10
-                      via-transparent
-                      to-(--color-secondary)/10
+                      bg-gradient-to-t
+                      from-black/90
+                      via-black/20
+                      to-transparent
                     "
                   />
 
-                  {/* SHINE */}
+                  {/* CERTIFIED */}
+                  {/*
                   <div
                     className="
-                      absolute top-0 left-[-100%]
-                      w-full h-full
-                      bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.12),transparent)]
-                      group-hover:left-[100%]
-                      transition-all duration-1000
-                    "
-                  />
-
-                  {/* IMAGE */}
-                  <div
-                    className="
-                      relative h-[250px]
-                      overflow-hidden
+                      absolute top-5 left-5
+                      flex items-center gap-2
+                      px-4 py-2
+                      rounded-full
+                      border border-white/10
+                      bg-white/10
+                      backdrop-blur-xl
+                      text-white
+                      text-xs font-semibold
                     "
                   >
-                    <img
-                      src={
-                        course.image ||
-                        "/placeholder.jpg"
-                      }
-                      alt={course.title}
-                      className="
-                        w-full h-full
-                        object-cover
-                        transition-transform duration-700
-                        group-hover:scale-110
-                      "
-                    />
+                    <PiCertificateBold size={16} />
+                    Zoho Certified
+                  </div>
+                  */}
 
-                    {/* OVERLAY */}
+                  {/* CATEGORY */}
+                  <div
+                    className="
+                      absolute top-5 right-5
+                      px-4 py-2
+                      rounded-full
+                      bg-(--color-primary)/80
+                      text-white
+                      text-xs font-semibold
+                    "
+                  >
+                    {course.category}
+                  </div>
+
+                  {/* TITLE */}
+                  <div
+                    className="
+                      absolute bottom-6
+                      left-6 right-6
+                    "
+                  >
+                    <h2
+                      className="
+                        text-2xl
+                        font-black
+                        leading-snug
+                        text-white
+                      "
+                    >
+                      {course.title}
+                    </h2>
+                  </div>
+                </div>
+
+                {/* CONTENT */}
+                <div className="relative z-10 p-7">
+                  {/* DESCRIPTION */}
+                  <p
+                    className="
+                      text-base
+                      leading-relaxed
+                      text-(--color-gray-2)
+                      line-clamp-3
+                    "
+                  >
+                    {course.description}
+                  </p>
+
+                  {/* FOOTER */}
+                  <div
+                    className="
+                      mt-8
+                      flex items-center justify-between
+                      gap-2
+                    "
+                  >
+                    {/* ENTERPRISE READY */}
                     <div
                       className="
-                        absolute inset-0
-                        bg-gradient-to-t
-                        from-black/90
-                        via-black/20
-                        to-transparent
-                      "
-                    />
-
-                    {/* CERTIFIED */}
-                    {/*
-                    <div
-                      className="
-                        absolute top-5 left-5
                         flex items-center gap-2
                         px-4 py-2
-                        rounded-full
-                        border border-white/10
-                        bg-white/10
-                        backdrop-blur-xl
+                        rounded-xl
+                        bg-(--color-primary)/10
+                        text-(--color-primary)
+                        text-sm font-semibold
+                      "
+                    >
+                      <PiSparkleFill />
+                      Enterprise Ready
+                    </div>
+
+                    {/* VIEW COURSE */}
+                    <Link
+                      href={`/zohoCourse/courses/${course._id}`}
+                      className="
+                        group/btn
+                        inline-flex items-center gap-2
+                        px-5 py-3
+                        rounded-2xl
+                        md:text-lg text-sm
+                        bg-gradient-to-r
+                        from-(--color-primary)
+                        to-(--color-secondary)
                         text-white
-                        text-xs font-semibold
+                        font-semibold
+                        hover:scale-105
+                        transition-all duration-300
+                        shadow-lg
                       "
                     >
-                      <PiCertificateBold size={16} />
-                      Zoho Certified
-                    </div>
-                    */}
-
-                    {/* CATEGORY */}
-                    <div
-                      className="
-                        absolute top-5 right-5
-                        px-4 py-2
-                        rounded-full
-                        bg-(--color-primary)/80
-                        text-white
-                        text-xs font-semibold
-                      "
-                    >
-                      {course.category}
-                    </div>
-
-                    {/* TITLE */}
-                    <div
-                      className="
-                        absolute bottom-6
-                        left-6 right-6
-                      "
-                    >
-                      <h2
-                        className="
-                          text-2xl
-                          font-black
-                          leading-snug
-                          text-white
-                        "
-                      >
-                        {course.title}
-                      </h2>
-                    </div>
-
+                      View Course
+                    </Link>
                   </div>
-
-                  {/* CONTENT */}
-                  <div className="relative z-10 p-7">
-
-                    {/* DESCRIPTION */}
-                    <p
-                      className="
-                        text-base
-                        leading-relaxed
-                        text-(--color-gray-2)
-                        line-clamp-3
-                      "
-                    >
-                      {course.description}
-                    </p>
-
-                    {/* FOOTER */}
-                    <div
-                      className="
-                        mt-8
-                        flex items-center justify-between
-                        gap-2
-                      "
-                    >
-
-                      {/* ENTERPRISE READY */}
-                      <div
-                        className="
-                          flex items-center gap-2
-                          px-4 py-2
-                          rounded-xl
-                          bg-(--color-primary)/10
-                          text-(--color-primary)
-                          text-sm font-semibold
-                        "
-                      >
-                        <PiSparkleFill />
-
-                        Enterprise Ready
-                      </div>
-
-                      {/* VIEW COURSE */}
-                      <Link
-                        href={`/zohoCourse/courses/${course._id}`}
-                      >
-                        <button
-                          className="
-                            group/btn
-                            inline-flex items-center gap-2
-                            px-5 py-3
-                            rounded-2xl
-                            md:text-lg text-sm
-                            bg-gradient-to-r
-                            from-(--color-primary)
-                            to-(--color-secondary)
-                            text-white
-                            font-semibold
-                            hover:scale-105
-                            transition-all duration-300
-                            shadow-lg
-                          "
-                        >
-                          View Course
-                        </button>
-                      </Link>
-
-                    </div>
-                  </div>
-
-                </motion.div>
-              )
-            )}
+                </div>
+              </motion.div>
+            ))}
           </div>
         )}
 
         {/* EMPTY */}
-        {!loading &&
-          courses.length === 0 && (
-            <div
-              className="
-                mt-20
-                text-center
-                text-lg
-                font-semibold
-                text-(--color-gray-2)
-              "
-            >
-              No Courses Found
-            </div>
-          )}
-
+        {!loading && courses.length === 0 && (
+          <div
+            className="
+              mt-20
+              text-center
+              text-lg
+              font-semibold
+              text-(--color-gray-2)
+            "
+          >
+            No Courses Found
+          </div>
+        )}
       </div>
     </section>
   );
