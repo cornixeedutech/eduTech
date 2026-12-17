@@ -187,10 +187,6 @@ export default function ZohoHero() {
               text-(--color-gray-1)
             "
           >
-            <div className="flex items-center gap-2 text-black-1">
-              <PiCheckCircleFill className="text-(--color-primary)" />
-              18+ Courses
-            </div>
 
             <div className="flex items-center gap-2 text-black-1">
               <PiCheckCircleFill className="text-(--color-primary)" />
