@@ -1,21 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import zoho4 from "@/public/Companies/zoho.png";
 import Logo from "@/public/logo.png";
 import { PiCheckCircleFill } from "react-icons/pi";
 import { Link } from "lucide-react";
 import zoho1 from "@/public/zoho/zoho-Book.jpeg";
 import Image from "next/image";
-
-const zoho = [
-  {
-    id: 1,
-    src: zoho1,
-    alt: "Zoho Books",
-    title: "Zoho Books",
-  },
-];
 
 export default function ZohoHero() {
   return (
@@ -37,10 +27,11 @@ export default function ZohoHero() {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.7 }}
           className="text-center"
         >
-          {/* Badge */}
+          {/* BADGE */}
           <div
             className="
               inline-flex items-center gap-4
@@ -54,11 +45,13 @@ export default function ZohoHero() {
           >
             <span className="text-(--color-black-1) md:text-lg text-sm">
               In collaboration with{" "}
-              <span className="font-bold text-(--color-primary)">ZOHO</span>
+              <span className="font-bold text-(--color-primary)">
+                Zoho Books
+              </span>
             </span>
           </div>
 
-          {/* Heading */}
+          {/* HEADING */}
           <h1
             className="
               mt-10
@@ -77,12 +70,12 @@ export default function ZohoHero() {
                 text-transparent bg-clip-text
               "
             >
-              Zoho Certified
+              Zoho Books
             </span>{" "}
             Programs
           </h1>
 
-          {/* Description */}
+          {/* DESCRIPTION */}
           <p
             className="
               mt-8
@@ -91,27 +84,99 @@ export default function ZohoHero() {
               text-(--color-gray-2)
             "
           >
-            Industry-ready programs designed in collaboration with Zoho and Zoho Books, providing practical training, live implementation, enterprise workflows, and certification-ready projects to enhance your skills and career prospects.
+            Industry-ready learning programs designed to build practical
+            accounting, bookkeeping, and business finance skills through
+            hands-on training, real-world workflows, and project-based
+            learning with Zoho Books. Develop the skills needed to manage
+            business transactions, generate financial reports, and
+            understand modern accounting processes.
           </p>
 
-          {/* Logos */}
-          <div className="mt-10 flex items-center justify-center gap-6">
-            <img
-              src={Logo.src}
-              alt="Cornixe"
-              className="object-contain h-28 w-28 md:h-62 md:w-62"
-            />
+          {/* CORNIXE × ZOHO BOOKS COLLABORATION */}
+          <div className="mt-12 flex justify-center">
+            <div
+              className="
+                flex flex-col sm:flex-row
+                items-center justify-center
+                gap-6 sm:gap-10 md:gap-14
+                w-full max-w-4xl
+                rounded-3xl
+                border border-white/60
+                bg-white/70
+                px-6 py-8 md:px-12 md:py-10
+                shadow-xl shadow-violet-100/40
+                backdrop-blur-xl
+              "
+            >
+              {/* CORNIXE LOGO */}
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="
+                  h-28 w-28
+                  md:h-48 md:w-48
+                  flex items-center justify-center
+                  shrink-0
+                "
+              >
+                <Image
+                  src={Logo}
+                  alt="Cornixe Logo"
+                  width={220}
+                  height={220}
+                  priority
+                  className="h-full w-full object-contain"
+                />
+              </motion.div>
 
-            <Link className="h-10 w-10 md:h-12 md:w-12" />
+              {/* LINK ICON */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.7 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="
+                  flex items-center justify-center
+                  shrink-0
+                  text-(--color-black-1)
+                "
+              >
+                <Link
+                  className="
+                    h-9 w-9
+                    md:h-12 md:w-12
+                    stroke-[2.5]
+                  "
+                />
+              </motion.div>
 
-            <img
-              src={zoho4.src}
-              alt="Zoho"
-              className="object-contain h-28 w-28 md:h-62 md:w-62"
-            />
+              {/* ZOHO BOOKS LOGO */}
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="
+                  h-28 w-28
+                  md:h-48 md:w-48
+                  flex items-center justify-center
+                  shrink-0
+                "
+              >
+                <Image
+                  src={zoho1}
+                  alt="Zoho Books Logo"
+                  width={220}
+                  height={220}
+                  className="h-full w-full object-contain"
+                />
+              </motion.div>
+            </div>
           </div>
 
-          {/* Stats */}
+          {/* STATS */}
           <div
             className="
               mt-10
@@ -129,63 +194,13 @@ export default function ZohoHero() {
 
             <div className="flex items-center gap-2 text-black-1">
               <PiCheckCircleFill className="text-(--color-primary)" />
-              Zoho Certified
+              Zoho Books Certified
             </div>
 
             <div className="flex items-center gap-2 text-black-1">
               <PiCheckCircleFill className="text-(--color-primary)" />
               25k+ Learners
             </div>
-          </div>
-
-          {/* Single Centered Card */}
-          <div className="mt-16 flex justify-center">
-            {zoho.map((item) => (
-              <div
-                key={item.id}
-                className="
-                  w-full
-                  max-w-md
-                  bg-white
-                  rounded-3xl
-                  p-8
-                  shadow-md
-                  hover:shadow-2xl
-                  hover:-translate-y-2
-                  transition-all
-                  duration-300
-                  border
-                  border-gray-100
-                  flex
-                  flex-col
-                  items-center
-                  justify-center
-                  text-center
-                  group
-                "
-              >
-                <div className="w-32 h-32 md:w-44 md:h-44 flex items-center justify-center">
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    width={180}
-                    height={180}
-                    className="
-                      object-contain
-                      w-full
-                      h-full
-                      transition-transform
-                      duration-300
-                      group-hover:scale-110
-                    "
-                  />
-                </div>
-
-                <h3 className="mt-5 text-2xl font-semibold text-gray-800">
-                  {item.title}
-                </h3>
-              </div>
-            ))}
           </div>
         </motion.div>
       </div>
