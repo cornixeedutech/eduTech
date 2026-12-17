@@ -193,7 +193,7 @@ bg-white/50
                   shadow-[0_15px_50px_rgba(0,0,0,0.15)]
                 "
               >
-                Enroll In Zoho Certification
+                Enroll In Zoho Books Certification
 
                 <PiArrowRightBold
                   size={18}
