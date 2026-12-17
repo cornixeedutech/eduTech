@@ -65,7 +65,7 @@ const navItems = [
   },
 
   {
-    label: "Cornixe X ZOHO",
+    label: "ZOHO Programs",
     href: "/zohopartner",
   },
 
